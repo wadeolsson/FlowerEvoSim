@@ -1,0 +1,32 @@
+Evolution Simulator Project Log
+================================
+
+Big Picture
+- Flower genomes encode height, color, nectar, tolerances, and more.
+- Species registry clusters individuals by genetic distance and tracks ancestry.
+- World manager steps time forward, handles aging, reproduction, births, and deaths.
+- Biomes introduce spatial structure and now enforce survival pressure by trait.
+- Pollinator agents traverse biomes and bias reproduction toward preferred phenotypes.
+
+Visualization Roadmap
+- Ecological View: render biomes as regions, flowers as colored/size-scaled dots, show lifetimes.
+- Genetic Relations View: place species clusters on concentric rings, show ancestry links, position individuals by genetic drift.
+- Dual-panel Pygame window with pause/step controls and room for pollinator overlays later.
+
+Key Mechanics Ready
+- Configurable mutation, speciation threshold, and species barriers (hard or soft).
+- Per-flower lifespan, phenotype decoding, and display helpers (color, radius, genetic drift).
+- Species color palette inheritance to keep descendants visually related.
+- Layout helpers for species positions, connections, and member offsets in visualization space.
+- Pollinator species with trait/biome preferences and success rates driving mating attempts.
+- Environmental survival bias per biome alters longevity of mismatched phenotypes.
+
+Near-Term Tasks
+- Visualize pollinator successes (paths, visit heatmaps) and add legend for pollinator species.
+- Tune survival multipliers and pollinator abundances to balance extinction/speciation rates.
+- Persist simulation snapshots for replay or analysis.
+
+Future Ideas
+- Pollinator population dynamics (breeding/extinction) that respond to flower availability.
+- Genomic trait expansion (e.g., scent pathway, day/night blooming) to deepen selection pressure.
+- Data export hooks (CSV/JSON) for tracking species trees or trait distributions over time.
