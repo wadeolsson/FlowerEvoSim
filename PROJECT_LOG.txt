@@ -12,6 +12,9 @@ Visualization Roadmap
 - Ecological View: render biomes as regions, flowers as colored/size-scaled dots, show lifetimes.
 - Genetic Relations View: place species clusters on concentric rings, show ancestry links, position individuals by genetic drift.
 - Dual-panel Pygame window with pause/step controls and room for pollinator overlays later.
+- Season ring HUD at top of screen showing winter→spring→summer→fall gradient segments rotating with simulation time.
+- Toggleable precipitation overlay on the ecology map to highlight rainfall bands.
+- Phylogeny panel condenses extinct-only runs into anchored stubs that reconnect directly to living descendants.
 
 Key Mechanics Ready
 - Configurable mutation, speciation threshold, and species barriers (hard or soft).
@@ -20,13 +23,26 @@ Key Mechanics Ready
 - Layout helpers for species positions, connections, and member offsets in visualization space.
 - Pollinator species with trait/biome preferences and success rates driving mating attempts.
 - Environmental survival bias per biome alters longevity of mismatched phenotypes.
+- Genetic map supports auto/manual zooming, pan controls, extinct-species markers, click-to-inspect details, and in-game rigidity adjustment.
+- Dormant-seed life stage that burns reserve energy, germinates under suitable climate, and registers immediately for visualization/layout.
+- Tick-by-tick energy accounting tied to photosynthesis inputs (UV, water, efficiency genes) feeding maintenance, reserves, and reproduction costs.
+- Seasonal climate oscillations tuned for moderate swings so latitudinal gradients persist year-round.
+- Species registry can now emit NHX-annotated Newick trees plus JSON metadata packages for downstream phylogeny tools (e.g., ETE).
+- Pollinator agents now evolve via their own genomes, shifting trait preferences and spawning offspring once nectar stores reach genetic thresholds.
 
 Near-Term Tasks
 - Visualize pollinator successes (paths, visit heatmaps) and add legend for pollinator species.
 - Tune survival multipliers and pollinator abundances to balance extinction/speciation rates.
 - Persist simulation snapshots for replay or analysis.
+- Surface historical metrics (extinction timelines, species size charts) in the UI or export views.
+- Implement latitude-driven climate curves (UV, temperature, precipitation) using quadratic / Gaussian blends plus seasonal oscillation.
 
 Future Ideas
 - Pollinator population dynamics (breeding/extinction) that respond to flower availability.
 - Genomic trait expansion (e.g., scent pathway, day/night blooming) to deepen selection pressure.
 - Data export hooks (CSV/JSON) for tracking species trees or trait distributions over time.
+
+Brainstorm Column
+- Colony Genetics: let hive traits (max members, brood cost, queen frequency) evolve. Queens emerge when colonies exceed their genetic carrying capacity, mate with outsiders (high-mutation mix), and seed new hive sites. Worker phenotypes (body size, carry capacity, nectar burn) tie to genome; larger bees haul more but need richer rations. Introduce specialist vs generalist pressure so colonies maintain multiple flower partnerships to stay resilient.
+- Macro World Scaling: increase world bounds ~2× while keeping visual plant size relative by scaling zoom. Maintain separate zoom/pan states per panel; mouse wheel affects whichever panel the cursor hovers. Support auto-zoom for phylogeny only, optional focus zoom on selected entities, and consider culling distant actors at extreme zoom to preserve performance.
+- Coastal Wind & Salt: derive shoreline distance from the water map and apply wind shear that reduces effective height/maintenance for exposed plants. Add salt tolerance trait; high salt zones near coasts stress or kill sensitive species. Provide a pre-run slider to shift water level (all sea ↔ all land) to explore different coastline ratios. Leaf architecture and stem strength could modulate wind penalty, while root traits govern salt uptake resilience.
